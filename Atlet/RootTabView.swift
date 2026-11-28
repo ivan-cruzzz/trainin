@@ -6,7 +6,7 @@ struct RootTabView: View {
 
     var body: some View {
         TabView {
-            ContentUnavailableView("Сегодня", systemImage: "house.fill")
+            TodayView()
                 .tabItem { Label("Сегодня", systemImage: "house.fill") }
 
             ContentUnavailableView("Тренировки", systemImage: "dumbbell.fill")
