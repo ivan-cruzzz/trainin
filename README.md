@@ -37,3 +37,19 @@ open Atlet.xcworkspace
 ## Bundle ID
 
 По умолчанию `com.example.atlet` (плейсхолдер). Для установки на устройство замените на свой в `project.yml` (`PRODUCT_BUNDLE_IDENTIFIER`) и перегенерируйте проект.
+
+## Тесты
+
+Чистая логика — SwiftPM-пакет `AtletCore` (калории, прогрессия, 1ПМ, статистика, каталоги):
+
+```bash
+cd AtletCore && swift test
+```
+
+В CI это выполняется автоматически (шаг `AtletCore tests`). Тесты SwiftData-уровня (модели, сидер, бэкап) гоняются через `xcodebuild test` на симуляторе в CI.
+
+## Ограничения
+
+- iOS 17+ (SwiftData, Swift Charts).
+- Приложение полностью офлайн; HealthKit необязателен (ручной ввод везде).
+- Интерфейс на русском.
