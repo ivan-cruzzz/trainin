@@ -38,9 +38,10 @@ final class WorkoutService {
 
     /// Все выполненные подходы на верхе диапазона повторов — по последним двум сессиям (свежая первая).
     func lastTwoSessionsAllTop(exercise: Exercise, repMax: Int, before: Date) -> [Bool] {
+        let distantPast = Date.distantPast
         var descriptor = FetchDescriptor<SetEntry>()
         descriptor.predicate = #Predicate {
-            $0.isCompleted && $0.session?.isFinished == true && $0.session?.startedAt ?? Date() < before
+            $0.isCompleted && $0.session?.isFinished == true && $0.session?.startedAt ?? distantPast < before
         }
         descriptor.sortBy = [SortDescriptor(\.session?.startedAt, order: .reverse)]
         guard let entries = try? context.fetch(descriptor) else { return [] }

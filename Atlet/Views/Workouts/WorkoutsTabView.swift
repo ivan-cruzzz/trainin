@@ -7,8 +7,8 @@ struct WorkoutsTabView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var sessions: [WorkoutSession]
 
-    private var hasActiveSession: Bool {
-        sessions.contains { !$0.isFinished }
+    private var activeSession: WorkoutSession? {
+        sessions.filter { !$0.isFinished }.max { $0.startedAt < $1.startedAt }
     }
 
     var body: some View {
@@ -25,11 +25,17 @@ struct WorkoutsTabView: View {
                 }
             }
             .navigationTitle("Тренировки")
-            .toolbar {
-                if hasActiveSession {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Text("Тренировка идёт").font(.caption).foregroundStyle(.tint)
+            .safeAreaInset(edge: .bottom) {
+                if let session = activeSession {
+                    NavigationLink {
+                        ActiveWorkoutView(session: session)
+                    } label: {
+                        Label("Продолжить тренировку от \(Formatters.time.string(session.startedAt))",
+                              systemImage: "figure.run")
+                            .frame(maxWidth: .infinity)
                     }
+                    .buttonStyle(.borderedProminent)
+                    .padding()
                 }
             }
         }

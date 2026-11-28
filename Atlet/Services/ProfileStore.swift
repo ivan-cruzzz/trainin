@@ -63,6 +63,22 @@ final class ProfileStore {
         return true
     }
 
+    /// Принудительный пересчёт норм без порога в 2 кг (правка профиля, спека §6.6).
+    func forceRecalc(currentWeightKg: Double) {
+        guard let profile, profile.goalMode == .auto else { return }
+        let age = NutritionCalculator.ageYears(from: profile.birthDate, at: Date())
+        let targets = NutritionCalculator.targets(
+            isMale: profile.isMale, weightKg: currentWeightKg, heightCm: profile.heightCm,
+            ageYears: age, activityLevel: profile.activityLevel
+        )
+        profile.targetKcal = targets.kcal
+        profile.targetProteinG = targets.proteinG
+        profile.targetFatG = targets.fatG
+        profile.targetCarbG = targets.carbG
+        profile.lastRecalcWeightKg = currentWeightKg
+        try? context.save()
+    }
+
     func setGoalMode(_ mode: GoalMode) {
         profile?.goalMode = mode
         try? context.save()

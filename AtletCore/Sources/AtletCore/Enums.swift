@@ -3,7 +3,7 @@ import Foundation
 public enum MuscleGroup: String, Codable, CaseIterable, Sendable {
     case chest, back, legs, shoulders, arms, core
 
-    var displayName: String {
+    public var displayName: String {
         switch self {
         case .chest: "Грудь"
         case .back: "Спина"
@@ -18,7 +18,7 @@ public enum MuscleGroup: String, Codable, CaseIterable, Sendable {
 public enum EquipmentType: String, Codable, CaseIterable, Sendable {
     case barbell, dumbbell, cable, machine, bodyweight
 
-    var displayName: String {
+    public var displayName: String {
         switch self {
         case .barbell: "Штанга"
         case .dumbbell: "Гантели"
@@ -32,7 +32,7 @@ public enum EquipmentType: String, Codable, CaseIterable, Sendable {
 public enum MealType: String, Codable, CaseIterable, Sendable {
     case breakfast, lunch, dinner, snack
 
-    var displayName: String {
+    public var displayName: String {
         switch self {
         case .breakfast: "Завтрак"
         case .lunch: "Обед"
@@ -53,7 +53,7 @@ public enum MeasurementSource: String, Codable, Sendable {
 public enum MeasurementType: String, Codable, CaseIterable, Sendable {
     case weight, chest, waist, hips, arms, shoulders
 
-    var displayName: String {
+    public var displayName: String {
         switch self {
         case .weight: "Вес"
         case .chest: "Грудь"

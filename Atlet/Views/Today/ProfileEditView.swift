@@ -60,6 +60,14 @@ struct ProfileEditView: View {
         profile.activityLevel = activityLevel
         profile.workoutsPerWeek = workoutsPerWeek
         try? modelContext.save()
+
+        // Спека §6.6: правка профиля пересчитывает нормы в режиме «авто».
+        var descriptor = FetchDescriptor<BodyMeasurement>()
+        descriptor.predicate = #Predicate { $0.type == MeasurementType.weight }
+        descriptor.sortBy = [SortDescriptor(\.date, order: .reverse)]
+        let latestWeight = (try? modelContext.fetch(descriptor))?.first?.value
+        let store = ProfileStore(context: modelContext)
+        store.forceRecalc(currentWeightKg: latestWeight ?? profile.lastRecalcWeightKg)
         dismiss()
     }
 }

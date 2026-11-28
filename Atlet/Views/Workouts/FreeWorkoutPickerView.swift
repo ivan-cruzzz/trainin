@@ -7,6 +7,7 @@ struct FreeWorkoutPickerView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var exercises: [Exercise]
     @State private var selected: Set<PersistentIdentifier> = []
+    @State private var activeSession: WorkoutSession?
 
     var body: some View {
         List {
@@ -32,13 +33,17 @@ struct FreeWorkoutPickerView: View {
             }
         }
         .navigationTitle("Свободная тренировка")
+        .navigationDestination(item: $activeSession) { session in
+            ActiveWorkoutView(session: session)
+        }
         .safeAreaInset(edge: .bottom) {
             Button("Начать свободную тренировку") {
                 let plan = exercises.filter { selected.contains($0.persistentModelID) }.map { ex in
                     PlannedExercise(sets: 3, repMin: 8, repMax: 12, startWeightKg: 0, day: nil, exercise: ex)
                 }
-                _ = WorkoutService(context: modelContext).startSession(dayLabel: nil, plan: plan)
+                activeSession = WorkoutService(context: modelContext).startSession(dayLabel: nil, plan: plan)
             }
+            .disabled(selected.isEmpty)
             .buttonStyle(.borderedProminent)
             .frame(maxWidth: .infinity)
             .padding()

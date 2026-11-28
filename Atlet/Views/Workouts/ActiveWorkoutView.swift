@@ -41,6 +41,7 @@ struct ActiveWorkoutView: View {
             header
             if let seconds = restSeconds {
                 RestTimerView(initialSeconds: seconds) { restSeconds = nil }
+                    .id(seconds)
                     .padding([.horizontal, .top], 8)
             }
             List {
@@ -182,7 +183,7 @@ struct ActiveWorkoutView: View {
         HStack(spacing: 8) {
             Image(systemName: decision.action == .increase ? "arrow.up.circle.fill" : "equal.circle.fill")
                 .foregroundStyle(decision.action == .increase ? .green : .secondary)
-            Text(bannerText(decision: decision, repMax: repMax))
+            Text(bannerText(decision: decision, repMax: repMax, stepKg: group.exercise.progressionStepKg))
                 .font(.footnote)
         }
         .padding(8)
@@ -191,10 +192,10 @@ struct ActiveWorkoutView: View {
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 
-    private func bannerText(decision: ProgressionDecision, repMax: Int) -> String {
+    private func bannerText(decision: ProgressionDecision, repMax: Int, stepKg: Double) -> String {
         switch decision.action {
         case .increase:
-            return "Все подходы по \(repMax)! Далее: \(Formatters.kg(decision.newWeightKg)), шаг +\(group.exercise.progressionStepKg) кг"
+            return "Все подходы по \(repMax)! Далее: \(Formatters.kg(decision.newWeightKg)), шаг +\(stepKg) кг"
         case .deload:
             return "Разгрузка: далее \(Formatters.kg(decision.newWeightKg))"
         case .repeatWeight:

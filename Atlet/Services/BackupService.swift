@@ -233,6 +233,12 @@ enum BackupService {
             context.insert(BodyMeasurement(date: dto.date, type: dto.type, value: dto.value, source: dto.source))
         }
 
-        try context.save()
+        // Если save не прошёл — откатываем и удаления, и вставки: данные не теряются частично.
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
     }
 }
