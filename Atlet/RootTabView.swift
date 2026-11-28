@@ -9,7 +9,7 @@ struct RootTabView: View {
             TodayView()
                 .tabItem { Label("Сегодня", systemImage: "house.fill") }
 
-            ContentUnavailableView("Тренировки", systemImage: "dumbbell.fill")
+            WorkoutsTabView()
                 .tabItem { Label("Тренировки", systemImage: "dumbbell.fill") }
 
             ContentUnavailableView("Питание", systemImage: "fork.knife")
