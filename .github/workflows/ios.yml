@@ -1,0 +1,55 @@
+name: iOS CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build (iOS Simulator)
+        run: xcodebuild build -scheme Atlet -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet
+
+      - name: Unit tests (app target, simulator)
+        run: xcodebuild test -scheme Atlet -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO -quiet
+
+      - name: AtletCore tests
+        run: cd AtletCore && swift test
+
+  ipa:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Archive (unsigned)
+        run: xcodebuild archive -scheme Atlet -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO -archivePath build/Atlet.xcarchive -quiet
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/Atlet.xcarchive/Products/Applications/Atlet.app build/Payload/
+          cd build && zip -r Atlet.ipa Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Atlet-ipa
+          path: build/Atlet.ipa

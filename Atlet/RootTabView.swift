@@ -1,0 +1,30 @@
+import SwiftData
+import SwiftUI
+
+struct RootTabView: View {
+    @Environment(\.modelContext) private var modelContext
+
+    var body: some View {
+        TabView {
+            TodayView()
+                .tabItem { Label("Сегодня", systemImage: "house.fill") }
+
+            WorkoutsTabView()
+                .tabItem { Label("Тренировки", systemImage: "dumbbell.fill") }
+
+            NutritionTabView()
+                .tabItem { Label("Питание", systemImage: "fork.knife") }
+
+            ProgressHomeView()
+                .tabItem { Label("Прогресс", systemImage: "chart.line.uptrend.xyaxis") }
+        }
+        .onAppear {
+            ContentSeeder.seedIfNeeded(context: modelContext)
+        }
+    }
+}
+
+#Preview {
+    RootTabView()
+        .modelContainer(for: AppModelContainer.models)
+}

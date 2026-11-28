@@ -1,0 +1,10 @@
+# SwiftPM
+.build/
+# XcodeGen output
+Atlet.xcodeproj
+Atlet.xcworkspace
+# Xcode
+DerivedData/
+*.ipa
+# macOS
+.DS_Store
