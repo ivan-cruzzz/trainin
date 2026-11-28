@@ -62,10 +62,10 @@ struct ProfileEditView: View {
         try? modelContext.save()
 
         // Спека §6.6: правка профиля пересчитывает нормы в режиме «авто».
-        var descriptor = FetchDescriptor<BodyMeasurement>()
-        descriptor.predicate = #Predicate { $0.type == MeasurementType.weight }
-        descriptor.sortBy = [SortDescriptor(\.date, order: .reverse)]
-        let latestWeight = (try? modelContext.fetch(descriptor))?.first?.value
+        let latestWeight = ((try? modelContext.fetch(FetchDescriptor<BodyMeasurement>())) ?? [])
+            .filter { $0.type == .weight }
+            .sorted { $0.date > $1.date }
+            .first?.value
         let store = ProfileStore(context: modelContext)
         store.forceRecalc(currentWeightKg: latestWeight ?? profile.lastRecalcWeightKg)
         dismiss()

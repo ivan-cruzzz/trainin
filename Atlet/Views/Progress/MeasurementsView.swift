@@ -34,7 +34,7 @@ struct MeasurementsView: View {
             }
             Section(type.displayName) {
                 ForEach(forType, id: \.persistentModelID) { m in
-                    LabeledContent(Formatters.dayDate.string(m.date), value: String(format: "%.1f см", m.value).replacingOccurrences(of: ".", with: ","))
+                    LabeledContent(Formatters.dayDate.string(from:m.date), value: String(format: "%.1f см", m.value).replacingOccurrences(of: ".", with: ","))
                         .swipeActions {
                             Button(role: .destructive) {
                                 modelContext.delete(m)

@@ -17,7 +17,7 @@ struct WorkoutHistoryView: View {
                     WorkoutDetailView(session: session)
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(Formatters.dayDate.string(session.startedAt) + (session.dayLabel.map { " — тренировка \($0)" } ?? ""))
+                        Text(Formatters.dayDate.string(from:session.startedAt) + (session.dayLabel.map { " — тренировка \($0)" } ?? ""))
                             .font(.body)
                         Text("\(Formatters.kg(session.totalVolumeKg)) · \(Formatters.duration(session.finishedAt.map { $0.timeIntervalSince(session.startedAt) } ?? 0))")
                             .font(.caption).foregroundStyle(.secondary)
@@ -51,7 +51,7 @@ struct WorkoutDetailView: View {
     var body: some View {
         List {
             Section("Итоги") {
-                LabeledContent("Дата", value: Formatters.weekdayDate.string(session.startedAt))
+                LabeledContent("Дата", value: Formatters.weekdayDate.string(from:session.startedAt))
                 LabeledContent("Объём", value: Formatters.kg(session.totalVolumeKg))
                 LabeledContent("Длительность", value: Formatters.duration(session.finishedAt.map { $0.timeIntervalSince(session.startedAt) } ?? 0))
             }

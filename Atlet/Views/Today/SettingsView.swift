@@ -73,11 +73,10 @@ struct SettingsView: View {
                 Button("Пересчитать автоматически (авто, +300 ккал)") {
                     let store = ProfileStore(context: modelContext)
                     store.setGoalMode(.auto)
-                    var descriptor = FetchDescriptor<BodyMeasurement>()
-                    descriptor.predicate = #Predicate { $0.type == MeasurementType.weight }
-                    descriptor.sortBy = [SortDescriptor(\.date, order: .reverse)]
-                    let latestWeight = (try? modelContext.fetch(descriptor))?.first?.value
-                        ?? profile.lastRecalcWeightKg
+                    let latestWeight = ((try? modelContext.fetch(FetchDescriptor<BodyMeasurement>())) ?? [])
+                        .filter { $0.type == .weight }
+                        .sorted { $0.date > $1.date }
+                        .first?.value
                     store.forceRecalc(currentWeightKg: latestWeight)
                 }
                 TextField("Ккал", text: $manualKcal).keyboardType(.numberPad)

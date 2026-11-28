@@ -89,7 +89,7 @@ struct NutritionView: View {
             }
             .accessibilityLabel("Предыдущий день")
             Spacer()
-            Text(dayOffset == 0 ? "Сегодня" : Formatters.weekdayDate.string(dayStart))
+            Text(dayOffset == 0 ? "Сегодня" : Formatters.weekdayDate.string(from:dayStart))
                 .font(.headline)
             Spacer()
             Button {

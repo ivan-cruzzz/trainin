@@ -30,7 +30,7 @@ struct WorkoutsTabView: View {
                     NavigationLink {
                         ActiveWorkoutView(session: session)
                     } label: {
-                        Label("Продолжить тренировку от \(Formatters.time.string(session.startedAt))",
+                        Label("Продолжить тренировку от \(Formatters.time.string(from:session.startedAt))",
                               systemImage: "figure.run")
                             .frame(maxWidth: .infinity)
                     }

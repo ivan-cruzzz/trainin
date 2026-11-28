@@ -57,7 +57,7 @@ struct WeightView: View {
             }
             Section("Записи") {
                 ForEach(measurements.filter { $0.type == .weight }.sorted { $0.date > $1.date }) { m in
-                    LabeledContent(Formatters.weekdayDate.string(m.date), value: Formatters.kg(m.value))
+                    LabeledContent(Formatters.weekdayDate.string(from:m.date), value: Formatters.kg(m.value))
                         .swipeActions {
                             Button(role: .destructive) {
                                 modelContext.delete(m)

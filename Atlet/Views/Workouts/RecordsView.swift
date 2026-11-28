@@ -19,7 +19,7 @@ struct RecordsView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(item.exercise.name).font(.body)
-                        Text(Formatters.dayDate.string(item.record!.date))
+                        Text(Formatters.dayDate.string(from:item.record!.date))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()

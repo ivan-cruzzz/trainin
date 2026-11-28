@@ -35,7 +35,7 @@ struct SleepView: View {
             Section("Последние записи") {
                 ForEach(sorted.prefix(10), id: \.persistentModelID) { record in
                     HStack {
-                        Text(Formatters.dayDate.string(record.nightDate))
+                        Text(Formatters.dayDate.string(from:record.nightDate))
                         Spacer()
                         Text(String(format: "%.1f ч", record.durationHours).replacingOccurrences(of: ".", with: ","))
                         Image(systemName: record.source == .healthKit ? "heart.text.square" : "hand.tap")
