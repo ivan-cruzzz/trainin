@@ -15,7 +15,7 @@ struct RootTabView: View {
             NutritionTabView()
                 .tabItem { Label("Питание", systemImage: "fork.knife") }
 
-            ContentUnavailableView("Прогресс", systemImage: "chart.line.uptrend.xyaxis")
+            ProgressHomeView()
                 .tabItem { Label("Прогресс", systemImage: "chart.line.uptrend.xyaxis") }
         }
         .onAppear {
