@@ -8,7 +8,7 @@ struct BackupServiceTests {
 
     private func makeContext() throws -> ModelContext {
         let container = try ModelContainer(
-            for: AppModelContainer.models,
+            for: Schema(AppModelContainer.models),
             configurations: ModelConfiguration(isStoredInMemoryOnly: true)
         )
         return ModelContext(container)
