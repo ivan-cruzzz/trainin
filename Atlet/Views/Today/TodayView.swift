@@ -144,15 +144,20 @@ struct TodayView: View {
     }
 
     private var sleepCard: some View {
-        StatCard(
-            title: "Сон прошлой ночи",
-            value: lastNightSleep.map { String(format: "%.1f ч", $0.durationHours).replacingOccurrences(of: ".", with: ",") } ?? "Нет записи",
-            systemImage: "bed.double.fill",
-            detail: lastNightSleep.map { $0.source == .healthKit ? "Из Apple Здоровья" : "Введено вручную" }
-        )
-        .padding()
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        NavigationLink {
+            SleepView()
+        } label: {
+            StatCard(
+                title: "Сон прошлой ночи",
+                value: lastNightSleep.map { String(format: "%.1f ч", $0.durationHours).replacingOccurrences(of: ".", with: ",") } ?? "Нет записи",
+                systemImage: "bed.double.fill",
+                detail: lastNightSleep.map { $0.source == .healthKit ? "Из Apple Здоровья" : "Введено вручную" }
+            )
+            .padding()
+            .background(Color(.secondarySystemGroupedBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
     }
 
     private var weightCard: some View {
