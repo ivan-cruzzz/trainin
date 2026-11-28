@@ -1,3 +1,4 @@
+import AtletCore
 import Foundation
 import SwiftData
 
