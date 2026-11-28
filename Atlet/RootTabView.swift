@@ -12,7 +12,7 @@ struct RootTabView: View {
             WorkoutsTabView()
                 .tabItem { Label("Тренировки", systemImage: "dumbbell.fill") }
 
-            ContentUnavailableView("Питание", systemImage: "fork.knife")
+            NutritionTabView()
                 .tabItem { Label("Питание", systemImage: "fork.knife") }
 
             ContentUnavailableView("Прогресс", systemImage: "chart.line.uptrend.xyaxis")
