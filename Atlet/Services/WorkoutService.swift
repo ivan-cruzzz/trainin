@@ -18,11 +18,12 @@ final class WorkoutService {
         let session = WorkoutSession(startedAt: Date(), finishedAt: nil, dayLabel: dayLabel, isFinished: false, note: "")
         context.insert(session)
         for planned in plan {
-            let suggested = suggestedWeight(exercise: planned.exercise, plan: planned)
+            guard let exercise = planned.exercise else { continue }
+            let suggested = suggestedWeight(exercise: exercise, plan: planned)
             for index in 0..<max(planned.sets, 1) {
                 context.insert(SetEntry(
                     index: index, weightKg: suggested, reps: planned.repMax,
-                    isCompleted: false, session: session, exercise: planned.exercise
+                    isCompleted: false, session: session, exercise: exercise
                 ))
             }
         }
