@@ -1,5 +1,6 @@
 import AtletCore
 import SwiftData
+import UniformTypeIdentifiers
 import SwiftUI
 
 /// Настройки (спека §6.6): профиль, цели, тренировки, HealthKit, данные.
