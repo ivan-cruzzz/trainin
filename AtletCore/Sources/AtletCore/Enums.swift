@@ -1,6 +1,6 @@
 import Foundation
 
-enum MuscleGroup: String, Codable, CaseIterable, Sendable {
+public enum MuscleGroup: String, Codable, CaseIterable, Sendable {
     case chest, back, legs, shoulders, arms, core
 
     var displayName: String {
@@ -15,7 +15,7 @@ enum MuscleGroup: String, Codable, CaseIterable, Sendable {
     }
 }
 
-enum EquipmentType: String, Codable, CaseIterable, Sendable {
+public enum EquipmentType: String, Codable, CaseIterable, Sendable {
     case barbell, dumbbell, cable, machine, bodyweight
 
     var displayName: String {
@@ -29,7 +29,7 @@ enum EquipmentType: String, Codable, CaseIterable, Sendable {
     }
 }
 
-enum MealType: String, Codable, CaseIterable, Sendable {
+public enum MealType: String, Codable, CaseIterable, Sendable {
     case breakfast, lunch, dinner, snack
 
     var displayName: String {
@@ -42,15 +42,15 @@ enum MealType: String, Codable, CaseIterable, Sendable {
     }
 }
 
-enum SleepSource: String, Codable, Sendable {
+public enum SleepSource: String, Codable, Sendable {
     case manual, healthKit
 }
 
-enum MeasurementSource: String, Codable, Sendable {
+public enum MeasurementSource: String, Codable, Sendable {
     case manual, healthKit
 }
 
-enum MeasurementType: String, Codable, CaseIterable, Sendable {
+public enum MeasurementType: String, Codable, CaseIterable, Sendable {
     case weight, chest, waist, hips, arms, shoulders
 
     var displayName: String {
@@ -65,6 +65,6 @@ enum MeasurementType: String, Codable, CaseIterable, Sendable {
     }
 }
 
-enum GoalMode: String, Codable, Sendable {
+public enum GoalMode: String, Codable, Sendable {
     case auto, manual
 }

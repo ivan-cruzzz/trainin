@@ -1,0 +1,130 @@
+public struct FoodSeed: Sendable {
+    public let name: String
+    public let kcal100: Double
+    public let p100: Double
+    public let f100: Double
+    public let c100: Double
+    public let isPiece: Bool
+
+    public init(name: String, kcal100: Double, p100: Double, f100: Double, c100: Double, isPiece: Bool = false) {
+        self.name = name
+        self.kcal100 = kcal100
+        self.p100 = p100
+        self.f100 = f100
+        self.c100 = c100
+        self.isPiece = isPiece
+    }
+}
+
+/// Встроенная база продуктов (спека §5): >= 100 записей, имена уникальны.
+/// Значения КБЖУ на 100 г (для штучных - на 1 штуку).
+public enum FoodCatalog {
+
+    public static let all: [FoodSeed] = [
+        FoodSeed(name: "Гречка отварная", kcal100: 110, p100: 4.2, f100: 1.1, c100: 21.3),
+        FoodSeed(name: "Рис белый отварной", kcal100: 116, p100: 2.2, f100: 0.5, c100: 24.9),
+        FoodSeed(name: "Рис бурый отварной", kcal100: 112, p100: 2.6, f100: 0.9, c100: 22.8),
+        FoodSeed(name: "Овсянка на воде", kcal100: 88, p100: 3, f100: 1.7, c100: 15),
+        FoodSeed(name: "Макароны отварные", kcal100: 135, p100: 4.5, f100: 1.1, c100: 26),
+        FoodSeed(name: "Булгур отварной", kcal100: 83, p100: 3, f100: 0.2, c100: 18.6),
+        FoodSeed(name: "Киноа отварная", kcal100: 120, p100: 4.4, f100: 1.9, c100: 21.3),
+        FoodSeed(name: "Картофель отварной", kcal100: 82, p100: 2, f100: 0.4, c100: 16.7),
+        FoodSeed(name: "Картофель запечённый", kcal100: 93, p100: 2.5, f100: 0.1, c100: 19),
+        FoodSeed(name: "Кукурузная каша", kcal100: 93, p100: 2.4, f100: 0.7, c100: 20),
+        FoodSeed(name: "Хлеб цельнозерновой", kcal100: 247, p100: 13, f100: 4.2, c100: 41),
+        FoodSeed(name: "Хлеб ржаной", kcal100: 217, p100: 6.6, f100: 1.2, c100: 44),
+        FoodSeed(name: "Хлеб белый", kcal100: 265, p100: 8, f100: 3.2, c100: 49),
+        FoodSeed(name: "Лаваш тонкий", kcal100: 277, p100: 9, f100: 1.2, c100: 56),
+        FoodSeed(name: "Круассан", kcal100: 406, p100: 8, f100: 21, c100: 45),
+        FoodSeed(name: "Куриная грудка отварная", kcal100: 137, p100: 29.6, f100: 1.8, c100: 0),
+        FoodSeed(name: "Куриное бедро запечённое", kcal100: 210, p100: 26, f100: 11, c100: 0),
+        FoodSeed(name: "Индейка отварная", kcal100: 190, p100: 29, f100: 7, c100: 0),
+        FoodSeed(name: "Утиная грудка запечённая", kcal100: 200, p100: 24, f100: 11, c100: 0),
+        FoodSeed(name: "Говядина отварная", kcal100: 220, p100: 27, f100: 11, c100: 0),
+        FoodSeed(name: "Свинина запечённая", kcal100: 270, p100: 22, f100: 20, c100: 0),
+        FoodSeed(name: "Телятина отварная", kcal100: 180, p100: 31, f100: 5, c100: 0),
+        FoodSeed(name: "Баранина отварная", kcal100: 260, p100: 26, f100: 17, c100: 0),
+        FoodSeed(name: "Говяжий фарш жареный", kcal100: 260, p100: 26, f100: 17, c100: 0),
+        FoodSeed(name: "Котлеты из индейки паровые", kcal100: 180, p100: 25, f100: 8, c100: 3),
+        FoodSeed(name: "Говяжья печень тушёная", kcal100: 165, p100: 27, f100: 6, c100: 3),
+        FoodSeed(name: "Тунец консервированный в собственном соку", kcal100: 116, p100: 26, f100: 1, c100: 0),
+        FoodSeed(name: "Лосось запечённый", kcal100: 208, p100: 22, f100: 13, c100: 0),
+        FoodSeed(name: "Треска отварная", kcal100: 78, p100: 17.8, f100: 0.3, c100: 0),
+        FoodSeed(name: "Минтай отварной", kcal100: 72, p100: 16, f100: 0.9, c100: 0),
+        FoodSeed(name: "Скумбрия запечённая", kcal100: 191, p100: 18, f100: 13, c100: 0),
+        FoodSeed(name: "Сельдь солёная", kcal100: 217, p100: 20, f100: 15, c100: 0),
+        FoodSeed(name: "Судак отварной", kcal100: 84, p100: 18.4, f100: 1.2, c100: 0),
+        FoodSeed(name: "Креветки отварные", kcal100: 99, p100: 24, f100: 0.3, c100: 0.2),
+        FoodSeed(name: "Яйцо куриное", kcal100: 86, p100: 7.5, f100: 6.3, c100: 0.5, isPiece: true),
+        FoodSeed(name: "Яйцо перепелиное", kcal100: 15, p100: 1.6, f100: 1.1, c100: 0.1, isPiece: true),
+        FoodSeed(name: "Молоко 2.5%", kcal100: 52, p100: 2.8, f100: 2.5, c100: 4.7),
+        FoodSeed(name: "Кефир 1%", kcal100: 40, p100: 3, f100: 1, c100: 4),
+        FoodSeed(name: "Ряженка 2.5%", kcal100: 54, p100: 2.9, f100: 2.5, c100: 4.1),
+        FoodSeed(name: "Творог 5%", kcal100: 121, p100: 17, f100: 5, c100: 1.8),
+        FoodSeed(name: "Творог обезжиренный", kcal100: 71, p100: 16.5, f100: 0.2, c100: 1.3),
+        FoodSeed(name: "Греческий йогурт 2%", kcal100: 73, p100: 9, f100: 2, c100: 4),
+        FoodSeed(name: "Ацидофилин", kcal100: 63, p100: 3, f100: 2.5, c100: 6.3),
+        FoodSeed(name: "Сыр твёрдый", kcal100: 364, p100: 25, f100: 30, c100: 0),
+        FoodSeed(name: "Моцарелла", kcal100: 280, p100: 22, f100: 21, c100: 2),
+        FoodSeed(name: "Сметана 15%", kcal100: 158, p100: 2.6, f100: 15, c100: 3.6),
+        FoodSeed(name: "Сливки 10%", kcal100: 118, p100: 2.8, f100: 10, c100: 3.7),
+        FoodSeed(name: "Масло сливочное", kcal100: 748, p100: 0.5, f100: 82.5, c100: 0.8),
+        FoodSeed(name: "Сыр творожный", kcal100: 253, p100: 6, f100: 23, c100: 4),
+        FoodSeed(name: "Брокколи варёная", kcal100: 35, p100: 2.4, f100: 0.4, c100: 7),
+        FoodSeed(name: "Огурец", kcal100: 15, p100: 0.8, f100: 0.1, c100: 2.8),
+        FoodSeed(name: "Помидор", kcal100: 20, p100: 0.9, f100: 0.2, c100: 3.9),
+        FoodSeed(name: "Морковь", kcal100: 35, p100: 1.3, f100: 0.1, c100: 8.2),
+        FoodSeed(name: "Капуста тушёная", kcal100: 55, p100: 1.8, f100: 2.5, c100: 6.8),
+        FoodSeed(name: "Салат листовой", kcal100: 12, p100: 1.4, f100: 0.2, c100: 2),
+        FoodSeed(name: "Перец болгарский", kcal100: 27, p100: 1.3, f100: 0, c100: 5.3),
+        FoodSeed(name: "Кабачок тушёный", kcal100: 24, p100: 0.6, f100: 0.3, c100: 4.6),
+        FoodSeed(name: "Свёкла отварная", kcal100: 44, p100: 1.7, f100: 0, c100: 10),
+        FoodSeed(name: "Тыква запечённая", kcal100: 26, p100: 1, f100: 0.1, c100: 6.5),
+        FoodSeed(name: "Спаржа варёная", kcal100: 22, p100: 2.2, f100: 0.2, c100: 2.1),
+        FoodSeed(name: "Яблоко", kcal100: 52, p100: 0.3, f100: 0.2, c100: 14),
+        FoodSeed(name: "Банан", kcal100: 89, p100: 1.1, f100: 0.3, c100: 22.8),
+        FoodSeed(name: "Апельсин", kcal100: 43, p100: 0.9, f100: 0.1, c100: 9.4),
+        FoodSeed(name: "Груша", kcal100: 57, p100: 0.4, f100: 0.1, c100: 15.2),
+        FoodSeed(name: "Киви", kcal100: 61, p100: 1.1, f100: 0.5, c100: 14.7),
+        FoodSeed(name: "Черника", kcal100: 57, p100: 0.7, f100: 0.3, c100: 14),
+        FoodSeed(name: "Клубника", kcal100: 33, p100: 0.8, f100: 0.4, c100: 7.5),
+        FoodSeed(name: "Мандарины", kcal100: 53, p100: 0.8, f100: 0.3, c100: 11.5),
+        FoodSeed(name: "Виноград", kcal100: 69, p100: 0.6, f100: 0.2, c100: 18),
+        FoodSeed(name: "Авокадо", kcal100: 160, p100: 2, f100: 14.7, c100: 8.5),
+        FoodSeed(name: "Курага", kcal100: 241, p100: 3.4, f100: 0.5, c100: 63),
+        FoodSeed(name: "Миндаль", kcal100: 579, p100: 21, f100: 50, c100: 21),
+        FoodSeed(name: "Грецкий орех", kcal100: 654, p100: 15, f100: 65, c100: 13.7),
+        FoodSeed(name: "Кешью", kcal100: 553, p100: 18, f100: 44, c100: 41.6),
+        FoodSeed(name: "Арахис", kcal100: 567, p100: 26, f100: 49, c100: 16),
+        FoodSeed(name: "Фундук", kcal100: 628, p100: 15, f100: 61, c100: 16),
+        FoodSeed(name: "Оливковое масло", kcal100: 884, p100: 0, f100: 100, c100: 0),
+        FoodSeed(name: "Подсолнечное масло", kcal100: 899, p100: 0, f100: 99.8, c100: 0),
+        FoodSeed(name: "Арахисовая паста", kcal100: 588, p100: 25, f100: 50, c100: 17),
+        FoodSeed(name: "Тахини", kcal100: 595, p100: 17, f100: 54, c100: 21),
+        FoodSeed(name: "Чечевица отварная", kcal100: 116, p100: 9, f100: 0.4, c100: 20),
+        FoodSeed(name: "Фасоль отварная", kcal100: 123, p100: 7.8, f100: 0.5, c100: 21),
+        FoodSeed(name: "Нут отварной", kcal100: 127, p100: 8.9, f100: 2.6, c100: 20.3),
+        FoodSeed(name: "Хумус", kcal100: 166, p100: 7.9, f100: 9.6, c100: 14),
+        FoodSeed(name: "Тофу", kcal100: 76, p100: 8, f100: 4.8, c100: 1.9),
+        FoodSeed(name: "Мёд", kcal100: 304, p100: 0.3, f100: 0, c100: 82),
+        FoodSeed(name: "Шоколад тёмный 70%", kcal100: 598, p100: 7.8, f100: 43, c100: 46),
+        FoodSeed(name: "Шоколад молочный", kcal100: 535, p100: 7.7, f100: 30, c100: 59),
+        FoodSeed(name: "Зефир", kcal100: 326, p100: 0.8, f100: 0.2, c100: 81),
+        FoodSeed(name: "Протеиновый батончик", kcal100: 350, p100: 30, f100: 10, c100: 35),
+        FoodSeed(name: "Сахар", kcal100: 387, p100: 0, f100: 0, c100: 99.8),
+        FoodSeed(name: "Джем клубничный", kcal100: 238, p100: 0.4, f100: 0.1, c100: 59),
+        FoodSeed(name: "Какао-порошок", kcal100: 228, p100: 20, f100: 13.7, c100: 58),
+        FoodSeed(name: "Овсяное печенье", kcal100: 437, p100: 6, f100: 15, c100: 68),
+        FoodSeed(name: "Сушки", kcal100: 342, p100: 10, f100: 4, c100: 71),
+        FoodSeed(name: "Вафли", kcal100: 305, p100: 7.9, f100: 14, c100: 40),
+        FoodSeed(name: "Гранола", kcal100: 450, p100: 10, f100: 18, c100: 60),
+        FoodSeed(name: "Пельмени отварные", kcal100: 245, p100: 11.9, f100: 8.4, c100: 32),
+        FoodSeed(name: "Борщ", kcal100: 49, p100: 1.5, f100: 2.4, c100: 6),
+        FoodSeed(name: "Куриный суп", kcal100: 36, p100: 2.5, f100: 1.5, c100: 3),
+        FoodSeed(name: "Плов с курицей", kcal100: 190, p100: 9, f100: 7, c100: 24),
+        FoodSeed(name: "Омлет", kcal100: 184, p100: 11, f100: 14, c100: 2),
+        FoodSeed(name: "Салат Цезарь с курицей", kcal100: 190, p100: 12, f100: 12, c100: 6),
+        FoodSeed(name: "Гречка с маслом", kcal100: 145, p100: 4, f100: 5, c100: 21),
+        FoodSeed(name: "Макароны с сыром", kcal100: 210, p100: 8, f100: 8, c100: 26),
+    ]
+}

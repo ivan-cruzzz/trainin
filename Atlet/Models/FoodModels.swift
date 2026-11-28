@@ -1,4 +1,5 @@
 import Foundation
+import AtletCore
 import SwiftData
 
 @Model

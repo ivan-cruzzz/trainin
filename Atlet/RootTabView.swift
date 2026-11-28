@@ -1,6 +1,9 @@
+import SwiftData
 import SwiftUI
 
 struct RootTabView: View {
+    @Environment(\.modelContext) private var modelContext
+
     var body: some View {
         TabView {
             ContentUnavailableView("Сегодня", systemImage: "house.fill")
@@ -15,9 +18,13 @@ struct RootTabView: View {
             ContentUnavailableView("Прогресс", systemImage: "chart.line.uptrend.xyaxis")
                 .tabItem { Label("Прогресс", systemImage: "chart.line.uptrend.xyaxis") }
         }
+        .onAppear {
+            ContentSeeder.seedIfNeeded(context: modelContext)
+        }
     }
 }
 
 #Preview {
     RootTabView()
+        .modelContainer(for: AppModelContainer.models)
 }
