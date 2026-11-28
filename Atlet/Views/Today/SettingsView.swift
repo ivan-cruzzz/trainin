@@ -77,7 +77,7 @@ struct SettingsView: View {
                         .filter { $0.type == .weight }
                         .sorted { $0.date > $1.date }
                         .first?.value
-                    store.forceRecalc(currentWeightKg: latestWeight)
+                    store.forceRecalc(currentWeightKg: latestWeight ?? profile.lastRecalcWeightKg)
                 }
                 TextField("Ккал", text: $manualKcal).keyboardType(.numberPad)
                 TextField("Белки, г", text: $manualProtein).keyboardType(.numberPad)
