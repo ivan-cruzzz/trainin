@@ -76,9 +76,9 @@ struct ActiveWorkoutView: View {
         .interactiveDismissDisabled(!session.isFinished)
         .confirmationDialog("Тренировка идёт. Выйти без сохранения?", isPresented: $confirmExit, titleVisibility: .visible) {
             Button("Выйти без сохранения", role: .destructive) {
-                for set in session.sets { context.delete(set) }
-                context.delete(session)
-                try? context.save()
+                for set in session.sets { modelContext.delete(set) }
+                modelContext.delete(session)
+                try? modelContext.save()
                 dismiss()
             }
             Button("Продолжить", role: .cancel) {}
@@ -163,7 +163,7 @@ struct ActiveWorkoutView: View {
 
     private func toggleCompleted(_ set: SetEntry) {
         set.isCompleted.toggle()
-        try? context.save()
+        try? modelContext.save()
         if set.isCompleted {
             let isLegs = set.exercise?.muscle == .legs
             restSeconds = isLegs ? restLowerSec : restUpperSec
@@ -226,6 +226,6 @@ struct ActiveWorkoutView: View {
                 }
             }
         }
-        if changed { try? context.save() }
+        if changed { try? modelContext.save() }
     }
 }
