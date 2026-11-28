@@ -14,10 +14,10 @@ struct TodayView: View {
     @AppStorage("trainingWeekdays") private var trainingWeekdays = "2,4,6"
     @AppStorage("firstLabel") private var firstLabel = "A"
 
+    @State private var activeSession: WorkoutSession?
+
     private var profile: UserProfile? { profiles.first }
-
     private var calendar: Calendar { .current }
-
     private var todayStart: Date { calendar.startOfDay(for: Date()) }
 
     private var mealsToday: [MealEntry] {
@@ -43,7 +43,8 @@ struct TodayView: View {
         let weights = measurements.filter { $0.type == .weight }.sorted { $0.date < $1.date }
         guard let last = weights.last, weights.count >= 2 else { return nil }
         let weekAgo = Date().addingTimeInterval(-7 * 86_400)
-        guard let then = weights.reversed().first(where: { $0.date <= weekAgo }) ?? weights.first else { return nil }
+        let earlier = weights.reversed().first(where: { $0.date <= weekAgo }) ?? weights.first
+        guard let then = earlier else { return nil }
         return last.value - then.value
     }
 
@@ -83,6 +84,9 @@ struct TodayView: View {
                     .accessibilityLabel("Настройки")
                 }
             }
+            .navigationDestination(item: $activeSession) { session in
+                ActiveWorkoutView(session: session)
+            }
         }
     }
 
@@ -91,17 +95,17 @@ struct TodayView: View {
             if let label = scheduledToday {
                 Text("Запланирована тренировка \(label)")
                     .font(.headline)
-                NavigationLink {
-                    TodayWorkoutPlaceholder(label: label)
+                Button {
+                    startWorkout(label: label)
                 } label: {
                     Text("Начать тренировку")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
             } else {
-                Text("Сегодня дня отдыха")
+                Text("Сегодня день отдыха")
                     .font(.headline)
-                Text("Следующая тренировка по графику.")
+                Text("Следующая тренировка по графику настроек.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -144,9 +148,7 @@ struct TodayView: View {
             title: "Сон прошлой ночи",
             value: lastNightSleep.map { String(format: "%.1f ч", $0.durationHours).replacingOccurrences(of: ".", with: ",") } ?? "Нет записи",
             systemImage: "bed.double.fill",
-            detail: lastNightSleep.map {
-                $0.source == .healthKit ? "Из Apple Здоровья" : "Введено вручную"
-            }
+            detail: lastNightSleep.map { $0.source == .healthKit ? "Из Apple Здоровья" : "Введено вручную" }
         )
         .padding()
         .background(Color(.secondarySystemGroupedBackground))
@@ -167,17 +169,12 @@ struct TodayView: View {
         .background(Color(.secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
-}
 
-/// Временная заглушка режима тренировки — заменяется в Task 11.
-struct TodayWorkoutPlaceholder: View {
-    let label: String
-
-    var body: some View {
-        ContentUnavailableView(
-            "Тренировка \(label)",
-            systemImage: "dumbbell",
-            description: Text("Режим тренировки появится после сборки приложения в CI.")
-        )
+    /// Создаёт сессию по дню программы и открывает режим тренировки.
+    private func startWorkout(label: String) {
+        guard let template = (try? modelContext.fetch(FetchDescriptor<ProgramTemplate>()))?.first,
+              let day = template.days.first(where: { $0.label == label }) else { return }
+        let service = WorkoutService(context: modelContext)
+        activeSession = service.startSession(dayLabel: label, plan: day.planned)
     }
 }
